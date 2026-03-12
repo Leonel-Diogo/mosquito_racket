@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--TÍTULO DA APP-->
+    <title>Mata Mosquito</title>
+
+    <!--ESTILO CSS-->
+    <link rel="stylesheet" href="assets/css/jogo-mosquito.css">
+
+    <!--ARQUIVO JS-->
+    <script src="assets/js/jogo-mosquito.js"></script>
+
+    <!--ICON NA BARRA DE TÍTUTLO-->
+    <link rel="icon" href="assets/img/mosquito.png">
+
+</head>
+<body onresize="ajustaTela()">
+
+    <div class="painel">
+        <div class="vidas">
+            
+            <img id="v1" src="assets/img/coracao_cheio.png" alt="">
+            <img id="v2" src="assets/img/coracao_cheio.png" alt="">
+            <img id="v3" src="assets/img/coracao_cheio.png" alt="">
+        </div>
+        <div class="cronometro">
+            Tempo restante : <span id="cronometro"></span>
+        </div>
+    </div>
+
+    <script>
+        //PEGANDO O TEMPO INICIAL
+        document.getElementById('cronometro').innerHTML = tempoVida;
+
+        //LÓGICA PARA CRIAR MOSQUITOS
+        var criaMosca = setInterval(function(){
+            posicaoRandomica();
+        }, criaMosquitoTempo)// Chama a função a cada segundo
+    </script>
+</body>
+</html>

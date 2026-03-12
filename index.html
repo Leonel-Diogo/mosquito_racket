@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Leonel Diogo">
+    <title>App Mosquito</title>
+
+    <!--BOOTSTRAP-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <!--CSS-->
+    <link rel="stylesheet" href="assets/css/fim-jogo.css">
+
+    <!--ICON NA BARRA DE TÍTUTLO-->
+    <link rel="icon" href="assets/img/mosquito.png">
+
+    <!--JS-->
+    <script>
+        /*LÓGICA PARA SELEÇÃO DO NÍVEL*/
+        function iniciarJogo() {
+            var nivel = document.getElementById('nivel').value;
+
+            if (nivel === '') {
+                alert('Selecione um nível');
+                return false;
+            }
+            /*REDIMENSIONANDO PARA O ARQUIVO app-mosquito.html DE ACORDO AO NÍVEL DE JOGO*/
+            window.location.href = "app-mosquito.html?" + nivel;
+
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="d-flex justify-content-center">
+                    <img src="assets/img/game.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="d-flex justify-content-center">
+                    <div class="mb-2">
+                        <select name="" class="form-control" id="nivel">
+                            <option value="">--Selecione o nível--</option>
+                            <option value="normal">Normal</option>
+                            <option value="dificil">Difícil</option>
+                            <option value="muito-dificil">Muito Difícil</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="d-flex justify-content-center">
+                    <button type="button" class="btn btn-danger btn-lg" onclick="iniciarJogo()">Jogar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
